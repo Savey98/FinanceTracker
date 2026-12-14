@@ -1,11 +1,20 @@
 package app1;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+
 public class Main {
     static void main() {
-        IO.println(String.format("Hello and welcome!"));
+        Transaction apple = new Transaction(
+                TransactionType.OUTGOING,
+                "Apple from Walmart",
+                "Food",
+                "Healthy Food Regiment",
+                LocalDate.of(2026, 5, 15),
+                BigDecimal.valueOf(2.99)
+                );
 
-        for (int i = 1; i <= 5; i++) {
-            IO.println("i = " + i);
-        }
+        System.out.printf("Transaction: %s\nItem Description: %s\nCategory: %s\nNote: %s\nTime: %s\nAmount: %.2f",
+                apple.getType(), apple.getDescription(), apple.getCategory(), apple.getNote(), apple.getDate(), apple.getAmount());
     }
 }
