@@ -14,7 +14,22 @@ public class Main {
                 BigDecimal.valueOf(2.99)
                 );
 
-        System.out.printf("Transaction: %s\nItem Description: %s\nCategory: %s\nNote: %s\nTime: %s\nAmount: %.2f",
+        Transaction paycheck = new Transaction(
+                TransactionType.INCOMING,
+                "Bi-Weekly Salary",
+                "Paychecks/Salary",
+                "Payment from APSU job",
+                LocalDate.of(2026, 2, 10),
+                BigDecimal.valueOf(100)
+        );
+
+        TransactionManager mainManager = new TransactionManager();
+        mainManager.addTransaction(apple);
+        mainManager.addTransaction(paycheck);
+
+        System.out.printf("Transaction: %s\nItem Description: %s\nCategory: %s\nNote: %s\nTime: %s\nAmount: $%.2f\n\n",
                 apple.getType(), apple.getDescription(), apple.getCategory(), apple.getNote(), apple.getDate(), apple.getAmount());
+
+        System.out.printf("Your total balance: $%.2f", mainManager.getBalance());
     }
 }
