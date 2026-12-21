@@ -7,6 +7,7 @@ public class Transaction {
     private String description, category, note;
     private LocalDate date;
     private BigDecimal amount;
+    private long id;
 
     public Transaction(TransactionType type, String description, String category, String note, LocalDate date, BigDecimal amount) {
         this.description = description;
@@ -63,4 +64,14 @@ public class Transaction {
     public void setAmount(BigDecimal amount) {
         this.amount = amount;
     }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
+
 }

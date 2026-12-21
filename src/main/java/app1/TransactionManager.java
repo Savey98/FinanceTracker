@@ -11,10 +11,16 @@ import java.util.List;
 
 
 public class TransactionManager {
+    private long nextId = 1;
     private List<Transaction> transactions = new ArrayList<>();
 
     public void addTransaction(Transaction transaction) {
+        transaction.setId(nextId++);
         transactions.add(transaction);
+    }
+
+    public boolean deleteTransaction(long id){
+        return transactions.removeIf(t -> t.getId() == id);
     }
 
     public BigDecimal getBalance() {
@@ -48,4 +54,5 @@ public class TransactionManager {
         }
         return totalExpenses;
     }
+
 }

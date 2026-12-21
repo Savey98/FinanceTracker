@@ -30,6 +30,9 @@ public class Main {
         System.out.printf("Transaction: %s\nItem Description: %s\nCategory: %s\nNote: %s\nTime: %s\nAmount: $%.2f\n\n",
                 apple.getType(), apple.getDescription(), apple.getCategory(), apple.getNote(), apple.getDate(), apple.getAmount());
 
-        System.out.printf("Your total balance: $%.2f", mainManager.getBalance());
+        System.out.printf("Your total balance: $%.2f\n", mainManager.getBalance());
+        mainManager.deleteTransaction(2);
+        System.out.printf("Balance after delete: $%.2f\n", mainManager.getBalance());
+        System.out.println(mainManager.deleteTransaction(99));
     }
 }
