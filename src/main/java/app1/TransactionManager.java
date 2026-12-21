@@ -3,6 +3,7 @@ package app1;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Remember to change the income and expense methods to make a general calculate method
@@ -54,5 +55,16 @@ public class TransactionManager {
         }
         return totalExpenses;
     }
+
+    public Optional<Transaction> findById(long id) {
+        for (Transaction transaction : transactions) {
+            if (transaction.getId() == id) {
+                return Optional.of(transaction);
+            }
+        }
+        return Optional.empty();
+    }
+
+
 
 }

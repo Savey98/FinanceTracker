@@ -73,5 +73,8 @@ public class Transaction {
         this.id = id;
     }
 
-
+    @Override
+    public String toString() {
+        return String.format("#%d | %s | %s | %s | %.2f | %s | %s", getId(), getType(), getDescription(), getCategory(), getAmount(), getNote(), getDate());
+    }
 }

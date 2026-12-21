@@ -2,6 +2,7 @@ package app1;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.Optional;
 
 public class Main {
     static void main() {
@@ -30,9 +31,15 @@ public class Main {
         System.out.printf("Transaction: %s\nItem Description: %s\nCategory: %s\nNote: %s\nTime: %s\nAmount: $%.2f\n\n",
                 apple.getType(), apple.getDescription(), apple.getCategory(), apple.getNote(), apple.getDate(), apple.getAmount());
 
-        System.out.printf("Your total balance: $%.2f\n", mainManager.getBalance());
+        System.out.printf("Your total balance: $%.2f\n\n", mainManager.getBalance());
         mainManager.deleteTransaction(2);
         System.out.printf("Balance after delete: $%.2f\n", mainManager.getBalance());
         System.out.println(mainManager.deleteTransaction(99));
+        System.out.println();
+
+        Optional<Transaction> fake = mainManager.findById(55);
+        fake.ifPresent(transaction -> System.out.println(transaction.getCategory()));
+        Optional<Transaction> find = mainManager.findById(1);
+        find.ifPresent(transaction -> System.out.println(transaction.toString()));
     }
 }
