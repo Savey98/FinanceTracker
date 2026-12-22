@@ -24,22 +24,30 @@ public class Main {
                 BigDecimal.valueOf(100)
         );
 
+        //TransactionManager Test
         TransactionManager mainManager = new TransactionManager();
         mainManager.addTransaction(apple);
         mainManager.addTransaction(paycheck);
 
+        //Without toString
         System.out.printf("Transaction: %s\nItem Description: %s\nCategory: %s\nNote: %s\nTime: %s\nAmount: $%.2f\n\n",
                 apple.getType(), apple.getDescription(), apple.getCategory(), apple.getNote(), apple.getDate(), apple.getAmount());
 
+        //Total Balance and Delete Transaction Test
         System.out.printf("Your total balance: $%.2f\n\n", mainManager.getBalance());
-        mainManager.deleteTransaction(2);
-        System.out.printf("Balance after delete: $%.2f\n", mainManager.getBalance());
+        //mainManager.deleteTransaction(2);
+        //System.out.printf("Balance after delete: $%.2f\n", mainManager.getBalance());
         System.out.println(mainManager.deleteTransaction(99));
         System.out.println();
 
+        //Find Transaction Test
         Optional<Transaction> fake = mainManager.findById(55);
         fake.ifPresent(transaction -> System.out.println(transaction.getCategory()));
         Optional<Transaction> find = mainManager.findById(1);
         find.ifPresent(transaction -> System.out.println(transaction.toString()));
+
+        //Edit Transaction Test
+        mainManager.editTransaction(2, apple);
+        System.out.println(mainManager.getTotalExpenses());
     }
 }

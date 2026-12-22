@@ -15,11 +15,20 @@ public class TransactionManager {
     private long nextId = 1;
     private List<Transaction> transactions = new ArrayList<>();
 
+    /**
+     * Adds a transaction to the system and sets it's ID number
+     * @param transaction The transaction to be added
+     */
     public void addTransaction(Transaction transaction) {
         transaction.setId(nextId++);
         transactions.add(transaction);
     }
 
+    /**
+     * Deletes a transaction from the system
+     * @param id The ID of the transaction to be deleted
+     * @return True if transaction deleted, false otherwise
+     */
     public boolean deleteTransaction(long id){
         return transactions.removeIf(t -> t.getId() == id);
     }
@@ -56,6 +65,11 @@ public class TransactionManager {
         return totalExpenses;
     }
 
+    /**
+     * Find Transactions using their ID number
+     * @param id The ID number of the transaction to be found
+     * @return A transaction if found or an empty box if not
+     */
     public Optional<Transaction> findById(long id) {
         for (Transaction transaction : transactions) {
             if (transaction.getId() == id) {
@@ -65,6 +79,19 @@ public class TransactionManager {
         return Optional.empty();
     }
 
-
+    public boolean editTransaction(long id, Transaction transaction) {
+        Optional<Transaction> found = findById(id);
+        if (found.isPresent()) {
+            Transaction existing = found.get();
+            existing.setAmount(transaction.getAmount());
+            existing.setCategory(transaction.getCategory());
+            existing.setDate(transaction.getDate());
+            existing.setNote(transaction.getNote());
+            existing.setType(transaction.getType());
+            existing.setDescription(transaction.getDescription());
+            return true;
+        }
+        return false;
+    }
 
 }
