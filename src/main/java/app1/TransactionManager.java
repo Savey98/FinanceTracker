@@ -1,22 +1,14 @@
 package app1;
 
 import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
-/**
- * Remember to change the income and expense methods to make a general calculate method
- * And also change the @getBalance method to just do total income - total expenses
- */
-
+import java.util.*;
 
 public class TransactionManager {
     private long nextId = 1;
     private List<Transaction> transactions = new ArrayList<>();
 
     /**
-     * Adds a transaction to the system and sets it's ID number
+     * Adds a transaction to the system and sets its ID number
      * @param transaction The transaction to be added
      */
     public void addTransaction(Transaction transaction) {
@@ -34,35 +26,17 @@ public class TransactionManager {
     }
 
     public BigDecimal getBalance() {
-        BigDecimal balance = BigDecimal.ZERO;
-        for (Transaction transaction : transactions) {
-            if (transaction.getType() == TransactionType.INCOMING) {
-                balance = transaction.getAmount().add(balance);
-            } else {
-                balance = balance.subtract(transaction.getAmount());
-            }
-        }
-        return balance;
+        return getTotal(TransactionType.INCOMING).subtract(getTotal(TransactionType.OUTGOING));
     }
 
-    public BigDecimal getTotalIncome() {
-        BigDecimal totalIncome = BigDecimal.ZERO;
+    public BigDecimal getTotal(TransactionType type){
+        BigDecimal total = BigDecimal.ZERO;
         for (Transaction transaction : transactions) {
-            if (transaction.getType() == TransactionType.INCOMING) {
-                totalIncome = totalIncome.add(transaction.getAmount());
+            if (transaction.getType() == type) {
+                total = total.add(transaction.getAmount());
             }
         }
-        return totalIncome;
-    }
-
-    public BigDecimal getTotalExpenses() {
-        BigDecimal totalExpenses = BigDecimal.ZERO;
-        for (Transaction transaction : transactions) {
-            if (transaction.getType() == TransactionType.OUTGOING) {
-                totalExpenses = totalExpenses.add(transaction.getAmount());
-            }
-        }
-        return totalExpenses;
+        return total;
     }
 
     /**
@@ -79,19 +53,30 @@ public class TransactionManager {
         return Optional.empty();
     }
 
-    public boolean editTransaction(long id, Transaction transaction) {
+    public boolean editTransaction(long id, Transaction update) {
         Optional<Transaction> found = findById(id);
         if (found.isPresent()) {
             Transaction existing = found.get();
-            existing.setAmount(transaction.getAmount());
-            existing.setCategory(transaction.getCategory());
-            existing.setDate(transaction.getDate());
-            existing.setNote(transaction.getNote());
-            existing.setType(transaction.getType());
-            existing.setDescription(transaction.getDescription());
+            existing.setAmount(update.getAmount());
+            existing.setCategory(update.getCategory());
+            existing.setDate(update.getDate());
+            existing.setNote(update.getNote());
+            existing.setType(update.getType());
+            existing.setDescription(update.getDescription());
             return true;
         }
         return false;
+    }
+
+    public Map<String, BigDecimal> getSpendingByCategory(){
+        Map<String, BigDecimal> spending = new HashMap<>();
+        for (Transaction transaction : transactions) {
+            if (transaction.getType() == TransactionType.OUTGOING) {
+                BigDecimal current = spending.getOrDefault(transaction.getCategory(), BigDecimal.ZERO);
+                spending.put(transaction.getCategory(), current.add(transaction.getAmount()));
+            }
+        }
+        return spending;
     }
 
 }

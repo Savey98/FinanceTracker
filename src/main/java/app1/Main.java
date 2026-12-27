@@ -11,7 +11,7 @@ public class Main {
                 "Apple from Walmart",
                 "Food",
                 "Healthy Food Regiment",
-                LocalDate.of(2026, 5, 15),
+                LocalDate.of(2026, 5, 10),
                 BigDecimal.valueOf(2.99)
                 );
 
@@ -24,10 +24,30 @@ public class Main {
                 BigDecimal.valueOf(100)
         );
 
+        Transaction transport = new Transaction(
+                TransactionType.OUTGOING,
+                "Uber",
+                "Transportation",
+                "Uber ride to John Doe's house",
+                LocalDate.of(2026, 5, 15),
+                BigDecimal.valueOf(17.25)
+        );
+
+        Transaction whataburger = new Transaction(
+                TransactionType.OUTGOING,
+                "Whataburger cheese burger and fries",
+                "Food",
+                "Cheat meal",
+                LocalDate.of(2026, 5, 17),
+                BigDecimal.valueOf(18.95)
+        );
+
         //TransactionManager Test
         TransactionManager mainManager = new TransactionManager();
         mainManager.addTransaction(apple);
         mainManager.addTransaction(paycheck);
+        mainManager.addTransaction(transport);
+        mainManager.addTransaction(whataburger);
 
         //Without toString
         System.out.printf("Transaction: %s\nItem Description: %s\nCategory: %s\nNote: %s\nTime: %s\nAmount: $%.2f\n\n",
@@ -47,7 +67,12 @@ public class Main {
         find.ifPresent(transaction -> System.out.println(transaction.toString()));
 
         //Edit Transaction Test
-        mainManager.editTransaction(2, apple);
-        System.out.println(mainManager.getTotalExpenses());
+        //mainManager.editTransaction(2, apple);
+        System.out.println();
+
+        System.out.println(mainManager.getTotal(TransactionType.INCOMING));
+        System.out.println(mainManager.getBalance());
+        System.out.println();
+        System.out.println(mainManager.getSpendingByCategory());
     }
 }
