@@ -1,6 +1,7 @@
 package app1;
 
 import java.math.BigDecimal;
+import java.time.YearMonth;
 import java.util.*;
 
 public class TransactionManager {
@@ -23,20 +24,6 @@ public class TransactionManager {
      */
     public boolean deleteTransaction(long id){
         return transactions.removeIf(t -> t.getId() == id);
-    }
-
-    public BigDecimal getBalance() {
-        return getTotal(TransactionType.INCOMING).subtract(getTotal(TransactionType.OUTGOING));
-    }
-
-    public BigDecimal getTotal(TransactionType type){
-        BigDecimal total = BigDecimal.ZERO;
-        for (Transaction transaction : transactions) {
-            if (transaction.getType() == type) {
-                total = total.add(transaction.getAmount());
-            }
-        }
-        return total;
     }
 
     /**
@@ -77,6 +64,34 @@ public class TransactionManager {
             }
         }
         return spending;
+    }
+
+    public BigDecimal getTotal(TransactionType type){
+        BigDecimal total = BigDecimal.ZERO;
+        for (Transaction transaction : transactions) {
+            if (transaction.getType() == type) {
+                total = total.add(transaction.getAmount());
+            }
+        }
+        return total;
+    }
+
+    public BigDecimal getTotal(TransactionType type, YearMonth month){
+        BigDecimal total = BigDecimal.ZERO;
+        for (Transaction transaction : transactions) {
+            if ((transaction.getType() == type) && (YearMonth.from(transaction.getDate()).equals(month))) {
+                total = total.add(transaction.getAmount());
+            }
+        }
+        return total;
+    }
+
+    public BigDecimal getBalance() {
+        return getTotal(TransactionType.INCOMING).subtract(getTotal(TransactionType.OUTGOING));
+    }
+
+    public BigDecimal getBalance(YearMonth month){
+        return getTotal(TransactionType.INCOMING, month).subtract(getTotal(TransactionType.OUTGOING, month));
     }
 
 }

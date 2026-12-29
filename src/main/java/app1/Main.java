@@ -2,6 +2,7 @@ package app1;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.Optional;
 
 public class Main {
@@ -74,5 +75,9 @@ public class Main {
         System.out.println(mainManager.getBalance());
         System.out.println();
         System.out.println(mainManager.getSpendingByCategory());
+        System.out.println(mainManager.getTotal(TransactionType.OUTGOING, YearMonth.of(2026, 5)));
+        System.out.println(mainManager.getTotal(TransactionType.OUTGOING, YearMonth.of(2026, 2)));
+        System.out.println(mainManager.getTotal(TransactionType.INCOMING, YearMonth.of(2026, 2)));
+        System.out.println(mainManager.getBalance(YearMonth.of(2026, 2)));
     }
 }
