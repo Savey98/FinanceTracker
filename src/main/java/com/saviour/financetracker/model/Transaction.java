@@ -1,4 +1,5 @@
-package app1;
+package com.saviour.financetracker.model;
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
